@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lorry Load Management</title>
+    <link rel="stylesheet" href="https://font.ponnop.com/v2/opensauce-one/stylesheet.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root, .light {
+            --background: #f0f2f5; /* Cooler, slightly darker gray */
+            --foreground: #111827;
+            --card-background: #ffffff;
+            --card-border: #e5e7eb;
+            --sidebar-background: #ffffff;
+            --sidebar-border: #e5e7eb;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --input-bg: #ffffff;
+            --input-border: #d1d5db;
+            --table-header-bg: #f9fafb;
+            --primary-color: #16a34a; /* Green-700 */
+            --primary-color-hover: #15803d; /* Green-800 */
+            --primary-text: #ffffff;
+            --hover-background: #e7f4ec; /* A muted green for hover states */
+            --hover-text: #14532d; /* A darker green for hover text */
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark {
+            --background: #111827;
+            --foreground: #f9fafb;
+            --card-background: #1f2937;
+            --card-border: #374151;
+            --sidebar-background: #1f2937;
+            --sidebar-border: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --input-bg: #374151;
+            --input-border: #4b5563;
+            --table-header-bg: #1f2937;
+            --primary-color: #22c55e; /* Green-500 for dark mode */
+            --primary-color-hover: #16a34a; /* Green-600 */
+            --primary-text: #ffffff;
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            font-family: 'Open Sauce One', sans-serif;
+        }
+
+        .light .sidebar-link-hover:hover {
+            background-color: var(--hover-background);
+            color: var(--hover-text);
+        }
+
+        /* Login page gradient */
+        .login-gradient {
+            background: linear-gradient(135deg, var(--primary-color-hover), var(--primary-color));
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--background);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        @media print {
+          @page {
+            size: A4;
+            margin: 0;
+          }
+          body {
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            color-adjust: exact;
+          }
+          body * {
+            visibility: hidden;
+          }
+          #printable-invoice, #printable-invoice * {
+            visibility: visible;
+          }
+          #printable-invoice {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: auto;
+            margin: 0;
+            padding: 1cm;
+            font-size: 10pt;
+            border: none;
+            box-shadow: none;
+            color: #000;
+            background-color: #fff !important;
+          }
+          .no-print {
+            display: none !important;
+          }
+        }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.5",
+    "recharts": "https://aistudiocdn.com/recharts@^3.4.1",
+    "firebase/": "https://aistudiocdn.com/firebase@^12.5.0/",
+    "jspdf": "https://aistudiocdn.com/jspdf@^2.5.1",
+    "html2canvas": "https://aistudiocdn.com/html2canvas@^1.4.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <script>
+      // Apply theme from localStorage before React mounts to prevent flash of wrong theme
+      (function() {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.add('light');
+        }
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

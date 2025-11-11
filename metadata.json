@@ -1,0 +1,5 @@
+{
+  "name": "Lorry Load Management",
+  "description": "A dashboard application to manage lorry loads, sales, vehicles, drivers, and customers. It provides master data entry, transaction recording, and reporting features using Firebase as a backend.",
+  "requestFramePermissions": []
+}
